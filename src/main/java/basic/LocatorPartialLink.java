@@ -27,11 +27,12 @@ public class LocatorPartialLink {
         WebElement loginButton= driver.findElement(By.className("submit-button"));
         loginButton.click();
 
+//        Switch to another link
         String currentWindow= driver.getWindowHandle();
         driver.switchTo().window(currentWindow);
 
-//        click product by partial link
-        driver.findElement(By.partialLinkText("Bike Light")).click();
+//        click product by full link
+        driver.findElement(By.partialLinkText("Bike")).click();
 
         List<WebElement> listLink= driver.findElements(By.partialLinkText("Sauce"));
         System.out.println(listLink.size());
