@@ -35,9 +35,5 @@ public class CssSelector {
 
 //        add product into cart using button with substring end with
         driver.findElement(By.cssSelector("button[name$=t-shirt]")).click();
-
-
-
-
     }
 }
