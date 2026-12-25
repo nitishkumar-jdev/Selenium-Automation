@@ -21,13 +21,12 @@ public class BrokenLink {
 
         driver.get("http://www.deadlinkcity.com/");
         List<WebElement> elementList = driver.findElements(By.tagName("a"));
-        System.out.println("Total Link: "+elementList.size());
+        System.out.println("Total Link: " + elementList.size());
 
         int brokenLinkCnt = 0;
         for (WebElement element : elementList) {
             String url = element.getAttribute("href");
-
-            URL urlLink = new URL(url);
+            URL urlLink= new URL(url);
             HttpURLConnection huc = (HttpURLConnection) urlLink.openConnection();
             huc.setRequestMethod("HEAD");
             huc.connect();
@@ -38,7 +37,7 @@ public class BrokenLink {
             }
         }
 
-        System.out.println("Total Broken Link: "+brokenLinkCnt);
+        System.out.println("Total Broken Link: " + brokenLinkCnt);
 
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
         driver.quit();
